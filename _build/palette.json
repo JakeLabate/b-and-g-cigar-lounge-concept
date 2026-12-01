@@ -1,0 +1,260 @@
+{
+  "tokens": {
+    "ink": "#141b2d",
+    "paper": "#ffffff",
+    "muted": "#525b6d",
+    "brand": "#0e47a1",
+    "brand-ink": "#ffffff",
+    "navy": "#18223a",
+    "navy-deep": "#0f1727",
+    "slate": "#2f3f63",
+    "blue-lift": "#a3c0f7",
+    "cedar": "#ab733c",
+    "cedar-deep": "#855729",
+    "gold": "#e6bd7a",
+    "green": "#2a5730",
+    "ash": "#f0efec",
+    "chalk": "#f5f2ea",
+    "chalk-dim": "#c8cedb",
+    "rule": "#7686ab",
+    "open": "#86d9a2",
+    "closed": "#f3a796",
+    "amber": "#7d4416"
+  },
+  "pairs": [
+    {
+      "fg": "ink",
+      "bg": "paper",
+      "use": "body copy on white"
+    },
+    {
+      "fg": "ink",
+      "bg": "ash",
+      "use": "body copy on ash"
+    },
+    {
+      "fg": "muted",
+      "bg": "paper",
+      "use": "secondary copy on white"
+    },
+    {
+      "fg": "muted",
+      "bg": "ash",
+      "use": "secondary copy on ash"
+    },
+    {
+      "fg": "brand",
+      "bg": "paper",
+      "use": "links and headings on white"
+    },
+    {
+      "fg": "brand",
+      "bg": "ash",
+      "use": "links on ash"
+    },
+    {
+      "fg": "brand-ink",
+      "bg": "brand",
+      "use": "primary button label"
+    },
+    {
+      "fg": "cedar-deep",
+      "bg": "paper",
+      "use": "small labels on white"
+    },
+    {
+      "fg": "cedar-deep",
+      "bg": "ash",
+      "use": "small labels on ash"
+    },
+    {
+      "fg": "chalk",
+      "bg": "navy",
+      "use": "body copy on navy"
+    },
+    {
+      "fg": "chalk",
+      "bg": "navy-deep",
+      "use": "header and footer copy"
+    },
+    {
+      "fg": "chalk-dim",
+      "bg": "navy",
+      "use": "secondary copy on navy"
+    },
+    {
+      "fg": "chalk-dim",
+      "bg": "navy-deep",
+      "use": "secondary copy in footer"
+    },
+    {
+      "fg": "gold",
+      "bg": "navy",
+      "use": "labels and links on navy"
+    },
+    {
+      "fg": "gold",
+      "bg": "navy-deep",
+      "use": "labels and links in header and footer"
+    },
+    {
+      "fg": "blue-lift",
+      "bg": "navy",
+      "use": "links on navy"
+    },
+    {
+      "fg": "chalk",
+      "bg": "slate",
+      "use": "copy on wall-blue panels"
+    },
+    {
+      "fg": "chalk-dim",
+      "bg": "slate",
+      "use": "secondary copy on wall-blue panels"
+    },
+    {
+      "fg": "gold",
+      "bg": "slate",
+      "use": "labels on wall-blue panels"
+    },
+    {
+      "fg": "chalk",
+      "bg": "cedar-deep",
+      "use": "copy on cedar sections"
+    },
+    {
+      "fg": "paper",
+      "bg": "cedar-deep",
+      "use": "headings on cedar sections"
+    },
+    {
+      "fg": "chalk",
+      "bg": "green",
+      "use": "copy on green-room sections"
+    },
+    {
+      "fg": "gold",
+      "bg": "green",
+      "use": "labels on green-room sections"
+    },
+    {
+      "fg": "ink",
+      "bg": "gold",
+      "use": "gold button label"
+    },
+    {
+      "fg": "open",
+      "bg": "navy-deep",
+      "use": "open status"
+    },
+    {
+      "fg": "closed",
+      "bg": "navy-deep",
+      "use": "closed status"
+    },
+    {
+      "fg": "open",
+      "bg": "navy",
+      "use": "open status on navy"
+    },
+    {
+      "fg": "closed",
+      "bg": "navy",
+      "use": "closed status on navy"
+    },
+    {
+      "fg": "rule",
+      "bg": "navy",
+      "use": "borders and focus rings on navy",
+      "role": "ui"
+    },
+    {
+      "fg": "rule",
+      "bg": "navy-deep",
+      "use": "borders on header and footer",
+      "role": "ui"
+    },
+    {
+      "fg": "gold",
+      "bg": "navy",
+      "use": "focus ring",
+      "role": "ui"
+    },
+    {
+      "fg": "cedar",
+      "bg": "paper",
+      "use": "rules and icons on white",
+      "role": "ui"
+    },
+    {
+      "fg": "cedar",
+      "bg": "ash",
+      "use": "rules on ash",
+      "role": "ui"
+    },
+    {
+      "fg": "cedar",
+      "bg": "navy",
+      "use": "rules on navy",
+      "role": "ui"
+    },
+    {
+      "fg": "brand",
+      "bg": "paper",
+      "use": "focus ring on white",
+      "role": "ui"
+    },
+    {
+      "fg": "chalk",
+      "bg": "navy-deep",
+      "use": "scrim caption over photos (scrim is navy-deep)"
+    },
+    {
+      "fg": "chalk",
+      "bg": "amber",
+      "use": "copy on amber-room sections"
+    },
+    {
+      "fg": "paper",
+      "bg": "amber",
+      "use": "headings on amber"
+    },
+    {
+      "fg": "paper",
+      "bg": "slate",
+      "use": "headings on slate"
+    },
+    {
+      "fg": "paper",
+      "bg": "green",
+      "use": "headings on green"
+    },
+    {
+      "fg": "paper",
+      "bg": "navy",
+      "use": "headings on navy"
+    },
+    {
+      "fg": "ink",
+      "bg": "chalk",
+      "use": "active tab label"
+    },
+    {
+      "fg": "cedar-deep",
+      "bg": "chalk",
+      "use": "labels on chalk"
+    },
+    {
+      "fg": "gold",
+      "bg": "navy-deep",
+      "use": "focus ring on header",
+      "role": "ui"
+    },
+    {
+      "fg": "paper",
+      "bg": "navy-deep",
+      "use": "play button icon on scrim",
+      "role": "ui"
+    }
+  ]
+}

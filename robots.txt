@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://b-and-g.jakelabate.com/sitemap.xml

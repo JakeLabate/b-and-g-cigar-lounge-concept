@@ -1,0 +1,37 @@
+{
+  "template": "1",
+  "style": "light",
+  "base_url": "https://b-and-g.jakelabate.com/",
+  "pages": {
+    "events.html": {
+      "image": "img/og/events.png",
+      "fingerprint": "33b70fb793c8ea85",
+      "title": "Cigar Events & Brand Nights | B&G's Cigar Lounge"
+    },
+    "humidor.html": {
+      "image": "img/og/humidor.png",
+      "fingerprint": "ffd54f735d1b521d",
+      "title": "Walk-In Humidor & Cigar Selection | B&G's Cigar Lounge"
+    },
+    "index.html": {
+      "image": "img/og/index.png",
+      "fingerprint": "6576c0843329b690",
+      "title": "B&G's Cigar Lounge | Cigar Shop & Lounge, West Carrollton OH"
+    },
+    "lounge.html": {
+      "image": "img/og/lounge.png",
+      "fingerprint": "ba68661be6c4656d",
+      "title": "Inside the Lounge: Rooms & Amenities | B&G's Cigar Lounge"
+    },
+    "story.html": {
+      "image": "img/og/story.png",
+      "fingerprint": "9014be9394e7a0dc",
+      "title": "Our Story: Two Retired Airmen | B&G's Cigar Lounge"
+    },
+    "visit.html": {
+      "image": "img/og/visit.png",
+      "fingerprint": "cd06565befadeb10",
+      "title": "Hours, Directions & FAQ | B&G's Cigar Lounge"
+    }
+  }
+}
