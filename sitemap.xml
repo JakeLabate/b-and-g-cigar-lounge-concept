@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://b-and-g.jakelabate.com/events.html</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://b-and-g.jakelabate.com/humidor.html</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
     <loc>https://b-and-g.jakelabate.com/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://b-and-g.jakelabate.com/lounge.html</loc>
+    <loc>https://b-and-g.jakelabate.com/humidor/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://b-and-g.jakelabate.com/story.html</loc>
+    <loc>https://b-and-g.jakelabate.com/lounge/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://b-and-g.jakelabate.com/visit.html</loc>
+    <loc>https://b-and-g.jakelabate.com/events/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://b-and-g.jakelabate.com/story/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://b-and-g.jakelabate.com/visit/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
