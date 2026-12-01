@@ -10,7 +10,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://b-and-g.jakelabate.com"
 TODAY = date.today().isoformat()
-V = "3"   # bump to refresh cached CSS and JS
+V = "4"   # bump to refresh cached CSS and JS
 
 NAME = "B&amp;G's Cigar Lounge"
 PHONE = "(937) 388-8433"
@@ -36,6 +36,14 @@ SRC_ENV = "https://www.envisage-arch.com/projects-7-18"
 SRC_DREW = "https://drewestate.com/in-store-events/b-gs-cigar-lounge/"
 SRC_RP = "https://www.rockypatel.com/events/2026-10-09/"
 VIDEO_ID = "gwVid_KVzSs"
+FILM_WATCH = "https://vimeo.com/1073573504/6e662563e1"
+FILM_EMBED = "https://player.vimeo.com/video/1073573504?h=6e662563e1"
+VIDEOS = [   # YouTube id, label, date shown, upload time, thumbnail
+    (VIDEO_ID, "Upcoming events", "Feb 27, 2026", "2026-02-27T15:12:06+00:00", "video-upcoming-events-feb-2026"),
+    ("Z8LqC0U7NFc", "United Cigars event day", "Feb 6, 2026", "2026-02-06T15:59:00+00:00", "video-united-cigars-event"),
+    ("yvUB0mmSp2A", "Upcoming events", "Jan 8, 2026", "2026-01-08T14:30:06+00:00", "video-upcoming-events-jan-2026"),
+    ("UI9yPIr-KHY", "Twelve days of Christmas: the final drawing", "Dec 24, 2025", "2025-12-24T16:11:39+00:00", "video-christmas-final-drawing"),
+]
 
 MAKERS = ["Altadis", "Ashton", "Crowned Heads", "Curivari", "Drew Estate", "E.P. Carrillo", "Espinosa",
           "General Cigar", "H. Upmann", "Illusione", "Indian Head", "Kristoff", "My Father", "Nat Sherman",
@@ -54,6 +62,7 @@ PHOTO = {   # name: (alt, width, height)
     "lounge-coffee-lockers": ("A table with red chairs beside a wall of wooden cigar lockers and a coffee station, under a TV that reads Upcoming Events.", 1800, 1012),
     "lounge-counter": ("The wood-fronted sales counter against navy walls, with drink coolers and club chairs nearby.", 1800, 1012),
     "lounge-floor": ("The open lounge floor with club chairs, a coffee table, retail shelving, and the entrance door.", 1800, 1012),
+    "film-poster": ("Two bearded men in B&amp;G's Cigar Lounge polo shirts standing in the humidor. A caption on screen reads Bryan and Gonzo.", 1600, 900),
     "events-video-poster": ("Two men in B&amp;G's Cigar Lounge sweatshirts sitting in leather chairs with coffee mugs and cigars.", 1280, 720),
 }
 
@@ -65,6 +74,21 @@ def pic(name, sizes="(min-width: 861px) 50vw, 100vw", lazy=True, cls=""):
     c = f' class="{cls}"' if cls else ""
     return (f'<img{c} src="/img/{name}-900.webp" srcset="/img/{name}-900.webp 900w, /img/{name}.webp {w}w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{attrs}>')
+
+
+def film(lazy=True):
+    """The lounge's own one-minute film (Vimeo), as a click-to-play player."""
+    return f"""<div class="video video--top">
+{pic("film-poster", lazy=lazy)}
+<button type="button" data-src="{FILM_EMBED}&amp;autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0" data-title="B&amp;G's Cigar Lounge film"><i aria-hidden="true"></i><span>Play the lounge's own film<small>One minute, with sound</small></span></button>
+</div>"""
+
+
+def film_schema(path):
+    return {"@type": "VideoObject", "@id": BASE + path + "#film", "name": "B&G's Cigar Lounge film",
+            "description": "A one-minute film from B&G's Cigar Lounge in West Carrollton, Ohio, with co-owners Bryan and Gonzo in the humidor.",
+            "thumbnailUrl": BASE + "/img/film-poster.webp", "uploadDate": "2025-04-08", "duration": "PT1M",
+            "embedUrl": FILM_EMBED, "url": FILM_WATCH, "publisher": {"@id": BASE + "/#lounge"}}
 
 
 def cigar_svg(length, ring, color, label):
@@ -334,6 +358,17 @@ def page_home():
 </div>
 </section>
 
+<section class="sec sec--grain">
+<div class="wrap split">
+<div class="split__txt">
+<h2>A minute inside B&amp;G's</h2>
+<p>The lounge made its own one-minute film. That is Bryan and Gonzo on the cover, standing in the humidor.</p>
+<a class="btn btn--line" href="/story/">Read their story</a>
+</div>
+{film()}
+</div>
+</section>
+
 <section class="sec sec--navy on-dark">
 <div class="wrap">
 <div class="sec__head">
@@ -431,6 +466,7 @@ def page_home():
 <ul class="dated">
 <li><time datetime="2026-10-09">Oct 9, 2026</time><div><h3>Rocky Patel night</h3><p>Friday, 5 PM to 9 PM, listed on Rocky Patel's event calendar.</p></div></li>
 <li><time datetime="2026-03-06">Mar 6, 2026</time><div><h3>Drew Estate night</h3><p>Friday, 5 PM to 8 PM, hosted by Drew Estate's Rex Mercer.</p></div></li>
+<li><time datetime="2026-02-06">Feb 6, 2026</time><div><h3>United Cigars event</h3><p>Friday, announced that morning on the lounge's YouTube channel.</p></div></li>
 </ul>
 </div>
 </section>
@@ -450,7 +486,7 @@ def page_home():
 </section>
 {visit_block()}
 """
-    return "/", "index", title, desc, None, None, "/img/humidor-panorama.webp", body
+    return "/", "index", title, desc, None, [film_schema("/")], "/img/humidor-panorama.webp", body
 
 
 def page_humidor():
@@ -628,6 +664,15 @@ def page_events():
     desc = "How events work at B&amp;G's Cigar Lounge in West Carrollton, Ohio: monthly cigar events, weekly deals, and brand nights with makers like Drew Estate and Rocky Patel."
     alt = PHOTO["events-video-poster"][0]
     soc = dict(SOCIAL)
+    reel = "".join(
+        f'<button type="button" data-id="{v}" data-title="{lab}, {day}" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<img src="/img/{th}.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><b>{lab}</b><span>{day}</span></button>'
+        for i, (v, lab, day, ts, th) in enumerate(VIDEOS))
+    extra = [{"@type": "VideoObject", "@id": BASE + "/events/#video", "name": "Upcoming events at B&G's Cigar Lounge",
+              "description": "B&G's Cigar Lounge in West Carrollton, Ohio, announces its upcoming events in this video from the lounge's YouTube channel.",
+              "thumbnailUrl": BASE + "/img/events-video-poster.webp", "uploadDate": VIDEOS[0][3],
+              "embedUrl": "https://www.youtube-nocookie.com/embed/" + VIDEO_ID, "url": "https://www.youtube.com/watch?v=" + VIDEO_ID,
+              "publisher": {"@id": BASE + "/#lounge"}}]
     body = f"""{phead("Events", "Events at B&amp;G's Cigar Lounge", "B&amp;G's runs weekly deals and monthly cigar events. The biggest nights are brand nights, when a cigar maker sends a rep to the lounge.")}
 
 <section class="sec sec--pale">
@@ -635,12 +680,17 @@ def page_events():
 <div class="stack">
 <h2>What a brand night is</h2>
 <p>A rep from the maker sets up in the lounge for the evening. Drew Estate's listing for its March 2026 night at B&amp;G's promised event-only deals and exclusive swag, plus time in the lounge with other smokers.</p>
-<p>The brand nights on record at B&amp;G's have all been Friday evenings starting at 5 PM. The lounge is BYOB on event nights like any other.</p>
+<p>The brand nights on record at B&amp;G's have all fallen on Fridays, and the ones with published times started at 5 PM. The lounge is BYOB on event nights like any other.</p>
 </div>
-<div class="video">
+<div class="video" id="evp">
 <img src="/img/events-video-poster-900.webp" srcset="/img/events-video-poster-900.webp 900w, /img/events-video-poster.webp 1280w" sizes="(min-width: 861px) 50vw, 100vw" width="1280" height="720" alt="{alt}" loading="lazy" decoding="async">
-<button type="button" data-id="{VIDEO_ID}" data-title="Upcoming events at B&amp;G's Cigar Lounge"><i aria-hidden="true"></i><span>Play &ldquo;Upcoming events&rdquo; from the lounge's YouTube channel</span></button>
+<button type="button" data-id="{VIDEO_ID}" data-title="Upcoming events at B&amp;G's Cigar Lounge"><i aria-hidden="true"></i><span>Play &ldquo;Upcoming events&rdquo; from the lounge's YouTube channel<small>Posted {VIDEOS[0][2]}</small></span></button>
 </div>
+</div>
+<div class="wrap film">
+<h3>More from the lounge's YouTube channel</h3>
+<p>B&amp;G's announces its events on video. Pick one and it plays in the player above.</p>
+<div class="reel" data-for="evp">{reel}</div>
 </div>
 </section>
 
@@ -650,6 +700,8 @@ def page_events():
 <ul class="dated">
 <li><time datetime="2026-10-09">Oct 9, 2026</time><div><h3>Rocky Patel night</h3><p>Friday, 5 PM to 9 PM. Listed on <a href="{SRC_RP}" rel="noopener">Rocky Patel's event calendar</a>.</p></div></li>
 <li><time datetime="2026-03-06">Mar 6, 2026</time><div><h3>Drew Estate night</h3><p>Friday, 5 PM to 8 PM, hosted by Drew Estate's Rex Mercer. Listed by <a href="{SRC_DREW}" rel="noopener">Drew Estate</a>.</p></div></li>
+<li><time datetime="2026-02-06">Feb 6, 2026</time><div><h3>United Cigars event</h3><p>Friday. Announced that morning on the lounge's <a href="https://www.youtube.com/watch?v=Z8LqC0U7NFc" rel="noopener">YouTube channel</a>.</p></div></li>
+<li><time datetime="2025-12">Dec 2025</time><div><h3>Twelve days of Christmas</h3><p>A daily reveal and prize drawing, with winners named on video each day through the final drawing on December 24.</p></div></li>
 <li><time datetime="2020-02-07">Feb 7, 2020</time><div><h3>Grand opening</h3><p>Friday, 5 PM to 9 PM on Super Bowl weekend, marking the opening of the humidor and Casa de Coronas.</p></div></li>
 </ul>
 </div>
@@ -664,7 +716,7 @@ def page_events():
 <dl class="ledger">
 <div><dt><a href="{soc['Facebook']}" rel="noopener">Facebook</a></dt><dd>The lounge's main page for announcements.</dd></div>
 <div><dt><a href="{soc['Instagram']}" rel="noopener">Instagram</a></dt><dd>Posts from the lounge at @bgscigars.</dd></div>
-<div><dt><a href="{soc['YouTube']}" rel="noopener">YouTube</a></dt><dd>Home of the Upcoming events video.</dd></div>
+<div><dt><a href="{soc['YouTube']}" rel="noopener">YouTube</a></dt><dd>Home of the Upcoming events videos.</dd></div>
 <div><dt><a href="https://bgscigars.com/calendar" rel="noopener">The lounge's calendar</a></dt><dd>On its official site, bgscigars.com.</dd></div>
 <div><dt>The events screen</dt><dd>Next to the coffee station, if you are already in a chair.</dd></div>
 <div><dt>The phone</dt><dd>Call <a href="{TEL}">{PHONE}</a> and ask what is coming up.</dd></div>
@@ -680,7 +732,7 @@ def page_events():
 </div>
 </section>
 """
-    return "/events/", "events", title, desc, "Events", None, None, body
+    return "/events/", "events", title, desc, "Events", extra, None, body
 
 
 def page_story():
@@ -709,6 +761,9 @@ def page_story():
 <p>&ldquo;We thought we would really enjoy sharing our passion with other people.&rdquo;</p>
 <cite>Bryan Emerson, to the <a href="{SRC_DDN}" rel="noopener">Dayton Daily News</a></cite>
 </blockquote>
+</div>
+<div class="wrap film">
+<figure>{film()}<figcaption>The lounge's own one-minute film. The caption on the cover names the two men in the humidor: Bryan and Gonzo.</figcaption></figure>
 </div>
 </section>
 
@@ -744,7 +799,7 @@ def page_story():
 </div>
 </section>
 """
-    return "/story/", "story", title, desc, "Story", None, None, body
+    return "/story/", "story", title, desc, "Story", [film_schema("/story/")], None, body
 
 
 FAQ = [

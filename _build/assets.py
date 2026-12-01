@@ -9,7 +9,8 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 os.makedirs(OUT, exist_ok=True)
 
 PHOTOS = ["casa-de-coronas", "humidor-panorama", "humidor-shelves", "lounge-coffee-lockers", "lounge-counter",
-          "lounge-entry", "lounge-floor", "lounge-green-room", "lounge-leather-corner", "events-video-poster"]
+          "lounge-entry", "lounge-floor", "lounge-green-room", "lounge-leather-corner", "events-video-poster",
+          "film-poster"]   # film-poster: the cover frame of the lounge's Vimeo film, saved at 1600 x 900
 for n in PHOTOS:
     im = Image.open(os.path.join(SRC, n + ".jpg")).convert("RGB")
     im.save(os.path.join(OUT, n + ".jpg"), quality=82, optimize=True, progressive=True)
@@ -17,6 +18,12 @@ for n in PHOTOS:
     small = im.copy(); small.thumbnail((900, 900), Image.LANCZOS)
     small.save(os.path.join(OUT, n + "-900.webp"), quality=78, method=6)
     print(n, im.size, small.size)
+
+# small thumbnails for the events video reel (the lounge's own YouTube thumbnails, saved by video name)
+for n in ["video-upcoming-events-feb-2026", "video-united-cigars-event", "video-upcoming-events-jan-2026", "video-christmas-final-drawing"]:
+    src = os.path.join(SRC, n + ".jpg")
+    if os.path.exists(src):
+        Image.open(src).convert("RGB").resize((640, 360), Image.LANCZOS).save(os.path.join(OUT, n + ".webp"), quality=76, method=6)
 
 # logo mark: white background to alpha, keep the blue
 logo = Image.open(os.path.join(SRC, "logo-mark.png")).convert("RGB")
